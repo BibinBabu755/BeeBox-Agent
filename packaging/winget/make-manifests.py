@@ -31,14 +31,14 @@ PackageVersion: {version}
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
-- RelativeFilePath: PhoneBoxAgent.exe
+- RelativeFilePath: BeeBoxAgentAgent.exe
   PortableCommandAlias: phonebox
 Dependencies:
   PackageDependencies:
   - PackageIdentifier: Google.PlatformTools
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/ersinkoc/phonebox/releases/download/v{version}/PhoneBoxAgent-{version}-win-x64.zip
+  InstallerUrl: https://github.com/ersinkoc/phonebox/releases/download/v{version}/BeeBoxAgentAgent-{version}-win-x64.zip
   InstallerSha256: {sha}
 ManifestType: installer
 ManifestVersion: {schema}

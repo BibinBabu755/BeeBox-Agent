@@ -4,17 +4,17 @@ plugins {
 }
 
 // Release signing: values come from ~/.gradle/gradle.properties or environment variables
-// (PHONEBOX_STORE_FILE, PHONEBOX_STORE_PASSWORD, PHONEBOX_KEY_ALIAS, PHONEBOX_KEY_PASSWORD).
+// (BEEBOX_AGENT_STORE_FILE, BEEBOX_AGENT_STORE_PASSWORD, BEEBOX_AGENT_KEY_ALIAS, BEEBOX_AGENT_KEY_PASSWORD).
 // Without them, release builds fall back to the debug key so the project still builds anywhere.
 fun signingValue(name: String): String? =
     (project.findProperty(name) as String?) ?: System.getenv(name)
 
 android {
-    namespace = "net.oxog.phonebox.deskpanel"
+    namespace = "net.oxog.beeboxagent.deskpanel"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "net.oxog.phonebox.deskpanel"
+        applicationId = "net.oxog.beeboxagent.deskpanel"
         minSdk = 21 // Android 5.0; see CONTRIBUTING.md before changing it
         targetSdk = 35
         versionCode = 58
@@ -23,13 +23,13 @@ android {
     }
 
     signingConfigs {
-        val storeFile = signingValue("PHONEBOX_STORE_FILE")
+        val storeFile = signingValue("BEEBOX_AGENT_STORE_FILE")
         if (storeFile != null && file(storeFile).exists()) {
             create("release") {
                 this.storeFile = file(storeFile)
-                storePassword = signingValue("PHONEBOX_STORE_PASSWORD")
-                keyAlias = signingValue("PHONEBOX_KEY_ALIAS")
-                keyPassword = signingValue("PHONEBOX_KEY_PASSWORD")
+                storePassword = signingValue("BEEBOX_AGENT_STORE_PASSWORD")
+                keyAlias = signingValue("BEEBOX_AGENT_KEY_ALIAS")
+                keyPassword = signingValue("BEEBOX_AGENT_KEY_PASSWORD")
             }
         }
     }

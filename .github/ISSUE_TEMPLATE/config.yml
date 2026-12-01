@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security issue
-    url: https://github.com/ersinkoc/phonebox/security/advisories/new
+    url: https://github.com/BibinBabu755/BeeBox-Agent/security/advisories/new
     about: Please report vulnerabilities privately (see SECURITY.md).
-  - name: Try the live demo
-    url: https://ersinkoc.github.io/phonebox/
-    about: The real panel and layout editor in your browser, with made-up data.
+  - name: BeeBox Agent source
+    url: https://github.com/BibinBabu755/BeeBox-Agent
+    about: Project source, offline build and usage instructions.

@@ -21,10 +21,10 @@ android/.kotlin/
 # Build output
 dist/
 
-# iOS / Xcode: the project is generated from ios/PhoneBox/project.yml by XcodeGen
-ios/PhoneBox/PhoneBox.xcodeproj/
-ios/PhoneBox/Support/Info.plist
-ios/PhoneBox/build/
+# iOS / Xcode: the project is generated from ios/BeeBox Agent/project.yml by XcodeGen
+ios/BeeBox Agent/BeeBox Agent.xcodeproj/
+ios/BeeBox Agent/Support/Info.plist
+ios/BeeBox Agent/build/
 DerivedData/
 
 # Local tooling / personal data
@@ -47,12 +47,6 @@ config.json.bak
 ui-test-report/
 tools/ui-tests/node_modules/
 tools/ui-tests/test-results/
-
-.wrongstack/
-!/.wrongstack/
-/.wrongstack/*
-!/.wrongstack/project.json
-
 
 *.log
 *.txt

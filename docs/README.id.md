@@ -1,6 +1,6 @@
-<p align="center"><img src="../agent/PhoneBox.Agent/phonebox.ico" width="72" alt="PhoneBox"></p>
+<p align="center"><img src="../agent/BeeBox.Agent/beeboxagent.ico" width="72" alt="BeeBox Agent"></p>
 
-<h1 align="center">PhoneBox</h1>
+<h1 align="center">BeeBox Agent</h1>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -37,7 +37,7 @@ Lihat statistik PC, sesi pemrograman AI, dan musik serta gunakan kontrol sentuh 
   <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Muat turun</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox menunjukkan otomatisasi, rumah dan halaman perencana pada tiga telepon Android"></p>
+<p align="center"><img src="hero-0.6.png" width="900" alt="BeeBox Agent menunjukkan otomatisasi, rumah dan halaman perencana pada tiga telepon Android"></p>
 
 ## Yang dapat Anda lakukan
 
@@ -47,7 +47,7 @@ Lihat statistik PC, sesi pemrograman AI, dan musik serta gunakan kontrol sentuh 
 - Tampilkan jam, cuaca, kalender, catatan, media, dan kontrol Home Assistant.
 - Susun halaman dan widget di editor visual. Lihat pratinjaunya sebelum menyimpan.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="PhoneBox tur menunjukkan notifikasi, peringatan izin dan penggantian halaman otomatis"></a><br>
+<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="BeeBox Agent tur menunjukkan notifikasi, peringatan izin dan penggantian halaman otomatis"></a><br>
 <sub>Data demo: pemberitahuan, prompt izin dan penggantian halaman otomatis. <a href="tour-0.6.mp4">Lihat MP4</a></sub></p>
 
 ## Mulai cepat
@@ -59,13 +59,13 @@ Gunakan telepon Android 5.0 atau lebih baru (Android 6 atau lebih baru direkomen
 Di Windows 10/11 x64, jalankan perintah berikut di PowerShell.
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/ersinkoc/beeboxagent/main/setup.ps1 | iex
 ```
 
 Di Linux atau macOS, jalankan perintah berikut sebagai pengguna biasa.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ersinkoc/beeboxagent/main/setup.sh | bash
 ```
 
 Skrip pemasangan memeriksa checksum rilis dan membuka halaman pengaturan. Skrip juga dapat memasang aplikasi ponsel melalui USB. Jalankan lagi untuk memperbarui atau memperbaiki pemasangan sambil mempertahankan pengaturan dan perangkat yang tersanding.
@@ -79,7 +79,7 @@ Buka halaman pengaturan dari tray Windows atau kunjungi alamat di bawah ini. <ht
 
 ## Privasi dan keamanan
 
-PhoneBox menghubungkan ponsel dan komputer secara langsung. Anda tidak memerlukan akun PhoneBox dan aplikasi tidak mengirim telemetri. Sebagian widget opsional menghubungi layanan yang Anda atur.
+BeeBox Agent menghubungkan ponsel dan komputer secara langsung. Anda tidak memerlukan akun BeeBox Agent dan aplikasi tidak mengirim telemetri. Sebagian widget opsional menghubungi layanan yang Anda atur.
 
 ## Dokumentasi
 
@@ -93,4 +93,4 @@ PhoneBox menghubungkan ponsel dan komputer secara langsung. Anda tidak memerluka
 
 ## Lisensi
 
-[PhoneBox dirilis di bawah MIT License.](../LICENSE)
+[BeeBox Agent dirilis di bawah MIT License.](../LICENSE)

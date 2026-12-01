@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the offline Prayer times widget. See docs/DEVELOPMENT.md for locale checks.
+// BeeBox Agent interface translations for the offline Prayer times widget. See docs/DEVELOPMENT.md for locale checks.
 // Merged deeply into the other packs (check-release.py parses the JSON literal below).
 function pbPrayerMerge(prev, extra) {
   const next = { ...prev };
@@ -13,7 +13,7 @@ function pbPrayerMerge(prev, extra) {
   }
   return next;
 }
-window.PhoneBoxLocaleData = Object.assign(pbPrayerMerge(window.PhoneBoxLocaleData || {}, {
+window.BeeBoxAgentLocaleData = Object.assign(pbPrayerMerge(window.BeeBoxAgentLocaleData || {}, {
   "tr": {
     "panel": {
       "Prayer times": "Namaz vakitleri",

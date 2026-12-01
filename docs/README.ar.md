@@ -1,6 +1,6 @@
-<p align="center"><img src="../agent/PhoneBox.Agent/phonebox.ico" width="72" alt="PhoneBox"></p>
+<p align="center"><img src="../agent/BeeBox.Agent/beeboxagent.ico" width="72" alt="BeeBox Agent"></p>
 
-<h1 align="center">PhoneBox</h1>
+<h1 align="center">BeeBox Agent</h1>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -37,7 +37,7 @@
   <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>تنزيل</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="ثلاثة هواتف Android تعرض صفحات الأتمتة والصفحة الرئيسية والمخطّط في PhoneBox"></p>
+<p align="center"><img src="hero-0.6.png" width="900" alt="ثلاثة هواتف Android تعرض صفحات الأتمتة والصفحة الرئيسية والمخطّط في BeeBox Agent"></p>
 
 ## ما يمكنك فعله
 
@@ -47,7 +47,7 @@
 - اعرض الساعات والطقس والتقويمات والملاحظات والوسائط وأدوات تحكّم Home Assistant.
 - أنشئ صفحاتك وأدواتك في المحرّر المرئي وعاين التغييرات قبل حفظها.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="جولة في PhoneBox تعرض الإشعارات وطلبات الإذن والتبديل التلقائي بين الصفحات"></a><br>
+<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="جولة في BeeBox Agent تعرض الإشعارات وطلبات الإذن والتبديل التلقائي بين الصفحات"></a><br>
 <sub>جولة ببيانات تجريبية تعرض الإشعارات وطلبات الإذن والتبديل التلقائي بين الصفحات. <a href="tour-0.6.mp4">شاهد فيديو MP4</a></sub></p>
 
 ## البداية السريعة
@@ -59,13 +59,13 @@
 في Windows 10 أو 11 بمعمارية x64، نفّذ الأمر التالي في PowerShell.
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/ersinkoc/beeboxagent/main/setup.ps1 | iex
 ```
 
 في Linux أو macOS، نفّذ الأمر التالي من حسابك العادي.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ersinkoc/beeboxagent/main/setup.sh | bash
 ```
 
 يتحقّق برنامج الإعداد من المجموع الاختباري للإصدار ويفتح الإعدادات. يمكنه أيضًا تثبيت تطبيق الهاتف عبر USB. شغّله مجددًا للتحديث أو الإصلاح مع الاحتفاظ بالإعدادات والأجهزة المقترنة.
@@ -79,7 +79,7 @@ curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | b
 
 ## الخصوصية والأمن
 
-يوصل PhoneBox الهاتف بالحاسوب مباشرة. لا يتطلّب حسابًا ولا يرسل بيانات قياس الاستخدام. تتّصل بعض الأدوات الاختيارية بالخدمات التي تضبطها.
+يوصل BeeBox Agent الهاتف بالحاسوب مباشرة. لا يتطلّب حسابًا ولا يرسل بيانات قياس الاستخدام. تتّصل بعض الأدوات الاختيارية بالخدمات التي تضبطها.
 
 ## الوثائق
 
@@ -93,4 +93,4 @@ curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | b
 
 ## الترخيص
 
-[يُوزّع PhoneBox بموجب ترخيص MIT.](../LICENSE)
+[يُوزّع BeeBox Agent بموجب ترخيص MIT.](../LICENSE)

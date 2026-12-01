@@ -32,18 +32,18 @@ jobs:
         run: brew install xcodegen
 
       - name: Pairing and proxy unit tests (no Xcode needed)
-        run: swift test --package-path ios/PhoneBox/PhoneBoxKit
+        run: swift test --package-path ios/BeeBox Agent/BeeBoxAgentKit
 
       - name: Generate the Xcode project
-        working-directory: ios/PhoneBox
+        working-directory: ios/BeeBox Agent
         run: xcodegen generate
 
       - name: Build the Simulator app
-        working-directory: ios/PhoneBox
+        working-directory: ios/BeeBox Agent
         run: |
           xcodebuild \
-            -project PhoneBox.xcodeproj \
-            -scheme PhoneBox \
+            -project BeeBox Agent.xcodeproj \
+            -scheme BeeBox Agent \
             -configuration Debug \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
@@ -52,10 +52,10 @@ jobs:
             build
 
       - name: Check the bundle (panel assets and shim copied in)
-        working-directory: ios/PhoneBox
+        working-directory: ios/BeeBox Agent
         run: |
           set -eu
-          app="build/Build/Products/Debug-iphonesimulator/PhoneBox.app"
+          app="build/Build/Products/Debug-iphonesimulator/BeeBoxAgent.app"
           test -f "$app/Info.plist"
           test -f "$app/PanelShim.js"
           test -f "$app/www/index.html"
@@ -65,5 +65,5 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: phonebox-ios-simulator
-          path: ios/PhoneBox/build/Build/Products/Debug-iphonesimulator/PhoneBox.app
+          name: beeboxagent-ios-simulator
+          path: ios/BeeBox Agent/build/Build/Products/Debug-iphonesimulator/BeeBoxAgent.app

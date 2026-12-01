@@ -1,4 +1,4 @@
-// PhoneBox desk panel: core, pages, navigation and data from the agent. The widgets live in widgets/*.js;
+// BeeBox Agent desk panel: core, pages, navigation and data from the agent. The widgets live in widgets/*.js;
 // they import what they need from here, so this module must not run code that needs them while it loads
 // (the start section at the end runs after every module has loaded).
 import { designGrid, gridForViewport, hasUprightLayout, landscapePlace, placeWidget, portraitLayout, uprightPlace, UPRIGHT_COLS, UPRIGHT_ROWS, widgetsOnGrid } from './grid.js';
@@ -22,12 +22,20 @@ import './widgets/lyrics.js';
 import './widgets/prayer-times.js';
 import './widgets/slack.js';
 
-// PhoneBox desk panel. Pages are grids of widgets, designed in the agent's settings page.
+// BeeBox Agent desk panel. Pages are grids of widgets, designed in the agent's settings page.
 // A phone is 12 × 6. A tablet keeps the 12 columns and adds rows, so the page holds more widgets.
-// The panel talks to the PhoneBox agent through "/agent/*", which the Android shell proxies over USB
+// The panel talks to the BeeBox Agent agent through "/agent/*", which the Android shell proxies over USB
 // (adb reverse) or Wi-Fi to the computer.
 
 export const API = '/agent/api';
+const nativeFetch = window.fetch.bind(window);
+window.fetch = (input, init) => {
+  const requested = typeof input === 'string' || input instanceof URL ? input : input.url;
+  const target = new URL(requested, location.href);
+  if (target.origin !== location.origin)
+    return Promise.reject(new TypeError('External network access is disabled in this offline edition.'));
+  return nativeFetch(input, init);
+};
 // The phone's native proxy only forwards requests that carry this header (or image GETs), so script in a sandboxed
 // Custom HTML widget cannot reach the agent: adding the header to a cross-origin request needs a CORS preflight,
 // which the proxy refuses. See MainActivity.fromPanel.
@@ -37,8 +45,8 @@ export const API = '/agent/api';
 const DEVICE = (() => {
   try { const d = new URLSearchParams(location.search).get('device') || ''; return /^[A-Za-z0-9]{1,32}$/.test(d) ? d : ''; } catch (_) { return ''; }
 })();
-export const PANEL_HEADERS = { 'X-PhoneBox-Panel': '1', ...(DEVICE ? { 'X-PhoneBox-Device': DEVICE, 'X-PhoneBox-Model': 'Browser' } : {}) };
-export const I18n = window.PhoneBoxI18n;
+export const PANEL_HEADERS = { 'X-BeeBox-Agent-Panel': '1', ...(DEVICE ? { 'X-BeeBox-Agent-Device': DEVICE, 'X-BeeBox-Agent-Model': 'Browser' } : {}) };
+export const I18n = window.BeeBoxAgentI18n;
 export const t = (key, vars) => (I18n ? I18n.t(key, vars) : key);
 /** A panel literal translated by its English text (i18n.js PANEL); English when the language has no entry. */
 export const tp = (text) => (I18n && I18n.tp ? I18n.tp(text) : text);
@@ -67,15 +75,15 @@ export const $ = (id) => document.getElementById(id);
 const BRIDGE = ['battery', 'buzz', 'haptic', 'is24Hour', 'pcs', 'connectionSettings', 'selectPc', 'forgetPc', 'setBrightness', 'setHomeScreen', 'setOrientation',
   'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
-  .map((m) => [m, (...args) => Android[m](window.__phoneboxKey || '', ...args)]));
+  .map((m) => [m, (...args) => Android[m](window.__beeboxagentKey || '', ...args)]));
 // Live preview inside the agent's layout editor: the layout comes from the editor (unsaved), not from the agent.
 export const PREVIEW = new URLSearchParams(location.search).has('preview') && window.parent !== window;
 
 /** Used until the agent has sent its settings once (first start without a connection). */
 export const FALLBACK_PAGES = [{
-  id: 'home', title: 'Home', icon: '🏠', enabled: true, widgets: [
-    { id: 'clock', type: 'clock', x: 0, y: 0, w: 6, h: 4, options: {} },
-    { id: 'media', type: 'media', x: 6, y: 0, w: 6, h: 4, options: {} },
+  id: 'home', title: 'Offline', icon: '🏠', enabled: true, widgets: [
+    { id: 'clock', type: 'clock', x: 0, y: 0, w: 6, h: 4, options: { status: false, weather: false } },
+    { id: 'meters', type: 'meters', x: 6, y: 0, w: 6, h: 4, options: {} },
     { id: 'cpu', type: 'stat', x: 0, y: 4, w: 3, h: 2, options: { metric: 'cpu' } },
     { id: 'gpu', type: 'stat', x: 3, y: 4, w: 3, h: 2, options: { metric: 'gpu' } },
     { id: 'ram', type: 'stat', x: 6, y: 4, w: 3, h: 2, options: { metric: 'ram' } },
@@ -84,9 +92,9 @@ export const FALLBACK_PAGES = [{
 }];
 
 export const DEFAULT_CFG = {
-  weather: { city: 'Tallinn', lat: 59.437, lon: 24.745, unit: 'celsius', model: '' },
+  weather: { city: '', lat: 0, lon: 0, unit: 'celsius', model: '' },
   night: { enabled: true, start: '00:30', end: '07:30', brightness: 0.02 },
-  display: { showSeconds: true, idleReturnSec: 90, vibrate: true, finishToast: true, finishSound: false, approvalSound: false, finishSoundVolume: 70, volumeKeys: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, pageBar: 'dots', pageBarSide: 'bottom' },
+  display: { showSeconds: true, hour12: true, idleReturnSec: 90, vibrate: true, finishToast: true, finishSound: false, approvalSound: false, finishSoundVolume: 70, volumeKeys: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, pageBar: 'dots', pageBarSide: 'bottom' },
   opencode: { alwaysCountdownSec: 10 },
   pages: FALLBACK_PAGES,
   shortcuts: [],
@@ -176,8 +184,8 @@ export async function api(path, method = 'GET', timeout = 2500) {
   const deadline = new Promise((_, fail) => setTimeout(() => fail(new Error('timeout')), timeout));
   try {
     const work = (async () => {
-      // the app's bridge waits as long as this call does (X-PhoneBox-Timeout), not its own 4 s (#720)
-      const r = await fetch(API + path, { method, signal: ctl.signal, cache: 'no-store', headers: { ...PANEL_HEADERS, 'X-PhoneBox-Timeout': String(timeout) } });
+      // the app's bridge waits as long as this call does (X-BeeBox-Agent-Timeout), not its own 4 s (#720)
+      const r = await fetch(API + path, { method, signal: ctl.signal, cache: 'no-store', headers: { ...PANEL_HEADERS, 'X-BeeBox-Agent-Timeout': String(timeout) } });
       if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
       const ct = r.headers.get('content-type') || '';
       // Awaited on purpose: the timer is cleared in finally, so returning the promise unawaited let a response that
@@ -450,7 +458,7 @@ export function rich(text) {
 }
 
 export const pad = (n) => String(n).padStart(2, '0');
-// Clock times follow display.hour12: false ("14:05", default), true ("2:05 PM") or "auto" (follow the phone). Pass hours 0-23.
+// Clock times follow display.hour12: true ("2:05 PM", default), false ("14:05") or "auto" (follow the phone). Pass hours 0-23.
 export function hour12() {
   const pref = cfg.display?.hour12;
   if (pref === true || pref === 'true') return true;
@@ -1881,7 +1889,7 @@ export function buildLayout() {
   photoBg.clear();
   pages.forEach((p, pi) => {
     const grid = h('div', 'grid');
-    const pageAppearance = PhoneBoxAppearance.resolve(cfg.display?.appearance, p.appearance);
+    const pageAppearance = BeeBoxAgentAppearance.resolve(cfg.display?.appearance, p.appearance);
     const layout = pageLayout(p, viewport, designed);
     if (portrait) {
       grid.style.gridTemplateColumns = `repeat(${layout.cols}, minmax(0, 1fr))`;
@@ -1894,13 +1902,13 @@ export function buildLayout() {
       const at = layout.at(w);
       if (!at) continue;
       const box = h('div', `w w-${w.type}${def.bare ? ' bare' : ' card'}`);
-      const appearance = PhoneBoxAppearance.resolve(cfg.display?.appearance, p.appearance, w.appearance);
+      const appearance = BeeBoxAgentAppearance.resolve(cfg.display?.appearance, p.appearance, w.appearance);
       box.style.gridArea = `${at.y + 1} / ${at.x + 1} / span ${at.h} / span ${at.w}`;
       grid.appendChild(box);
       const ctx = { page: p, w, o: w.options || {}, box, appearance, at, reflow: () => reflowPage(pi) };
       let inst;
       try { inst = def.create(box, ctx) || {}; } catch (e) { box.replaceChildren(h('div', 'empty', `${w.type}: ${e.message}`)); inst = {}; }
-      PhoneBoxAppearance.widget(box, appearance);
+      BeeBoxAgentAppearance.widget(box, appearance);
       if (appearance.style === 'glass') glass = true;
       mounted.push({ pi, def: inst.needs ? { ...def, needs: inst.needs, always: inst.always ?? def.always } : def, inst, ctx, dirty: true });
     }
@@ -1921,7 +1929,7 @@ export function buildLayout() {
       // the tick drives the slideshow: fetch the list, then a new picture every minute on this page only
       photoBg.set(p.id, { id: p.id, layer: imgs, front: 0, inflight: null, order: [], pos: 0, listAt: 0, nextAt: 0, every: 60_000, urls: new Set(), alive: true });
     }
-    PhoneBoxAppearance.page(sec, grid, pageAppearance);
+    BeeBoxAgentAppearance.page(sec, grid, pageAppearance);
     sec.dataset.id = p.id;
     pager.appendChild(sec);
   });
@@ -3473,7 +3481,7 @@ window.onAgentStream = (event, data) => {
   try { d = JSON.parse(data); } catch (_) { return; }
   if (event === 'state') { applyState(d); for (const e of evPre || []) evOffer(e); evPre = null; }
   else if (event === 'work') applyWork(d);
-  else if (event === 'spectrum') window.dispatchEvent(new CustomEvent('phonebox-spectrum', { detail: d }));
+  else if (event === 'spectrum') window.dispatchEvent(new CustomEvent('beeboxagent-spectrum', { detail: d }));
   else if (event === 'event') { if (evPre) { evPre.push(d); if (evPre.length > 100) evPre.shift(); } else evOffer(d); }
 };
 export const streaming = () => streamOn && Date.now() - lastStateAt < 3000;
@@ -3569,7 +3577,7 @@ poll();
 if (PREVIEW) {
   let weatherKey = '';
   window.addEventListener('message', (e) => {
-    if (e.origin !== location.origin || e.data?.type !== 'phonebox-preview') return;
+    if (e.origin !== location.origin || e.data?.type !== 'beeboxagent-preview') return;
     const c = e.data.config || {};
     // no night screen and no idle return in the preview
     cfg = { ...DEFAULT_CFG, ...c, night: { ...(c.night || {}), enabled: false }, display: { ...(c.display || {}), idleReturnSec: 0 } };
@@ -3583,7 +3591,7 @@ if (PREVIEW) {
     const i = sel && shown(sel) ? list.slice(0, e.data.page).filter(shown).length : -1;
     if (i >= 0 && i !== curPage) goPage(i, true);
   });
-  window.parent.postMessage({ type: 'phonebox-preview-ready' }, location.origin);
+  window.parent.postMessage({ type: 'beeboxagent-preview-ready' }, location.origin);
 }
 
 // ---------------------------------------------------------------- battery report (the agent's charge guard)

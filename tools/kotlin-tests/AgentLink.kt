@@ -1,4 +1,4 @@
-package net.oxog.phonebox.deskpanel
+package net.oxog.beeboxagent.deskpanel
 
 import java.io.InputStream
 import java.util.concurrent.CopyOnWriteArrayList

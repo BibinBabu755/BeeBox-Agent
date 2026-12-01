@@ -47,7 +47,7 @@ people who proposed or prototyped something are credited in the [changelog](../C
 - **Discord login through the desktop app** ([#338](https://github.com/ersinkoc/phonebox/issues/338)): Discord refuses
   `AUTHORIZE` over IPC both without `redirect_uri` (0.9.24) and with it (0.9.25); the working combination is being
   tested against a real Discord client.
-- **Feeding PhoneBox from MQTT**: a bridge script and a guide example for pushed values and notifications
+- **Feeding BeeBox Agent from MQTT**: a bridge script and a guide example for pushed values and notifications
   ([#241](https://github.com/ersinkoc/phonebox/issues/241)).
 - **Corsair batteries in Device batteries** ([#773](https://github.com/ersinkoc/phonebox/issues/773)): headsets and
   mice read over USB HID like the Razer ones, from a list of known devices, with read-only battery and charging
@@ -150,7 +150,7 @@ people who proposed or prototyped something are credited in the [changelog](../C
   second pull request: webcams through `MediaCapture` in shared read-only mode (never taking the camera from another
   app), and DirectShow-only virtual cameras through ffmpeg's `dshow` input, as about 5 JPEG frames a second at 640 px
   in the Camera widget. Off by default behind a switch in Settings on the computer (the phone cannot turn it on),
-  only while the widget is on screen, and PhoneBox lets go of the camera a few seconds after the last request (its
+  only while the widget is on screen, and BeeBox Agent lets go of the camera a few seconds after the last request (its
   light stays on only if another app is using it). Frames are not stored or logged.
 - **WorkBuddy follow-ups** ([#700](https://github.com/ersinkoc/phonebox/issues/700)): the trustworthy session status
   and self-check ([#777](https://github.com/ersinkoc/phonebox/pull/777)) and the approval countdown with high-risk
@@ -215,7 +215,7 @@ Agreed in principle, not being built in-house. Say so on the issue before starti
   session, from the subagent transcripts Claude Code writes next to it: type, elapsed time and state (running, just
   finished, or unknown after a long time); the task description only while session titles are shown. A widget option.
 - **The audio spectrum for Custom HTML widgets** ([#917](https://github.com/ersinkoc/phonebox/issues/917)): band levels
-  only, about 15 a second, through `window.phonebox`, for a widget with "Receive the audio spectrum" on (off by
+  only, about 15 a second, through `window.beeboxagent`, for a widget with "Receive the audio spectrum" on (off by
   default); it counts toward the capture like Spectrum bars, only while on screen.
 - **Discord bar: reach the buttons a small bar hides** ([#890](https://github.com/ersinkoc/phonebox/issues/890)): a
   narrow current-channel bar drops Deafen, then Chat and Screen, to keep Mute and Leave; a `⋯` button in their place
@@ -279,7 +279,7 @@ Agreed in principle, not being built in-house. Say so on the issue before starti
 
 - **Signed Windows agent** ([#56](https://github.com/ersinkoc/phonebox/issues/56),
   [#69](https://github.com/ersinkoc/phonebox/issues/69)): SignPath Foundation approved the project and the release
-  pipeline already signs `PhoneBoxAgent.exe`. The release certificate, which SignPath Foundation issues in its own
+  pipeline already signs `BeeBoxAgent.exe`. The release certificate, which SignPath Foundation issues in its own
   name, is still pending on their side. The first release after it is issued ships a signed agent.
 - **Approving Antigravity tool permissions from the phone**
   ([#215](https://github.com/ersinkoc/phonebox/issues/215)): needs a documented Antigravity hook that waits for an
@@ -292,7 +292,7 @@ Agreed in principle, not being built in-house. Say so on the issue before starti
   the plain Keychain item had no `claudeAiOauth` (the card now says so instead of disappearing). Its top-level key
   names, the `Claude Code-credentials…` service names, `CLAUDE_CONFIG_DIR` / `CLAUDE_SECURESTORAGE_CONFIG_DIR`, and
   whether Claude Desktop's Code tab runs tell whether it is a suffixed item (then a Keychain read for the matching
-  folder under Other accounts, with a PRIVACY.md change) or Desktop's rewrite (nothing for PhoneBox to read).
+  folder under Other accounts, with a PRIVACY.md change) or Desktop's rewrite (nothing for BeeBox Agent to read).
 
 - **Screen blackouts with an NVIDIA card while the agent runs** ([#902](https://github.com/ersinkoc/phonebox/issues/902),
   [#924](https://github.com/ersinkoc/phonebox/issues/924), after [#716](https://github.com/ersinkoc/phonebox/issues/716)): rarer with nvidia-smi off, gone with the agent closed.
@@ -311,7 +311,7 @@ Agreed in principle, not being built in-house. Say so on the issue before starti
   on real hardware.
 - **Claude Code prompts not reaching the phone** ([#497](https://github.com/ersinkoc/phonebox/issues/497)): the hook
   gets an empty answer in a few milliseconds while the panel looks connected. Since 0.9.30 `agent.log` says why a
-  prompt was left to the computer; that line, the `live stream opened (…)` lines, and whether two `PhoneBoxAgent.exe`
+  prompt was left to the computer; that line, the `live stream opened (…)` lines, and whether two `BeeBoxAgent.exe`
   run (a sandboxed copy has its own instance lock) are needed.
 - **Home Assistant tiles not vibrating on one phone** ([#464](https://github.com/ersinkoc/phonebox/issues/464)): the
   panel calls the same 14 ms haptic for every widget, and `dumpsys vibrator` showed no vibration from the app at all,
